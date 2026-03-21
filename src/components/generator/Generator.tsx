@@ -31,6 +31,55 @@ import {
 } from "@/constants/generator";
 import { STORAGE_USERNAME, STORAGE_LANGUAGE } from "@/constants/storage";
 
+const PREVIEW_BASE_WIDTH = 540;
+
+function PreviewScaler({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const [contentHeight, setContentHeight] = useState<number | undefined>();
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const content = contentRef.current;
+    if (!container || !content) return;
+
+    const update = () => {
+      const containerWidth = container.clientWidth;
+      const newScale = Math.min(1, containerWidth / PREVIEW_BASE_WIDTH);
+      setScale(newScale);
+      setContentHeight(content.scrollHeight * newScale);
+    };
+
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(container);
+    ro.observe(content);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef} className={className} style={{ height: contentHeight }}>
+      <div
+        ref={contentRef}
+        style={{
+          width: `${PREVIEW_BASE_WIDTH}px`,
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export default function Generator() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -149,10 +198,11 @@ export default function Generator() {
                 }}
               />
               <button
-                className="!w-auto !bg-white/[0.03] hover:!bg-white/[0.06] text-text-dim hover:text-text-muted text-[11px] !rounded-lg !px-3 !py-1 !border-white/[0.04]"
+                className="!w-auto !bg-white/[0.03] hover:!bg-white/[0.06] text-text-dim hover:text-text-muted text-xs !rounded-lg !px-3 !py-1 !border-white/[0.04]"
                 onClick={() => setRestoreModalOpen(true)}
               >
-                {tl("generator.restore_defaults.button")}
+                <span className="sm:hidden">{tl("generator.restore_defaults.short")}</span>
+                <span className="hidden sm:inline">{tl("generator.restore_defaults.button")}</span>
               </button>
             </>,
             headerActionsEl,
@@ -297,7 +347,7 @@ export default function Generator() {
                       label={
                         <>
                           {tl("generator.theme.custom_css.title")}{" "}
-                          <span className="text-primary text-[9px] bg-primary/10 px-1 py-px rounded normal-case tracking-normal">
+                          <span className="text-primary text-xs bg-primary/10 px-1 py-px rounded normal-case tracking-normal">
                             {tl("generator.experimental")}
                           </span>
                         </>
@@ -316,7 +366,7 @@ export default function Generator() {
                             setSetting("customCSS", customCSSInputRef.current?.value as string);
                         }}
                       />
-                      <span className="text-[10px] text-text-dim leading-none">
+                      <span className="text-xs text-text-dim leading-none">
                         {tl("generator.theme.custom_css.apply")}
                       </span>
                     </Field>
@@ -488,23 +538,25 @@ export default function Generator() {
             className="min-[1200px]:w-[574px] shrink-0 animate-fade-up"
             style={{ animationDelay: "60ms" }}
           >
-            <div className="glass p-3.5 min-[1200px]:sticky min-[1200px]:top-[56px]">
+            <div className="glass p-3.5 min-[1200px]:sticky min-[1200px]:top-[57px] [backface-visibility:hidden]">
               <SectionLabel>{tl("generator.preview.title")}</SectionLabel>
-              <div
-                className={`mt-2 ${getSetting("style")}-theme ${getSetting("colorScheme")}-scheme preview ${previewBackground}`}
-              >
-                {(getSetting("style") !== "custom" ||
-                  getSetting("customCSS") !== "https://example.com") && (
-                  <Widget
-                    preview
-                    previewBackground={playerAvatar}
-                    previewUsername={username}
-                    previewElo={playerElo}
-                    previewLevel={playerLevel}
-                    previewLanguage={language}
-                  />
-                )}
-              </div>
+              <PreviewScaler className="mt-2">
+                <div
+                  className={`${getSetting("style")}-theme ${getSetting("colorScheme")}-scheme preview ${previewBackground}`}
+                >
+                  {(getSetting("style") !== "custom" ||
+                    getSetting("customCSS") !== "https://example.com") && (
+                    <Widget
+                      preview
+                      previewBackground={playerAvatar}
+                      previewUsername={username}
+                      previewElo={playerElo}
+                      previewLevel={playerLevel}
+                      previewLanguage={language}
+                    />
+                  )}
+                </div>
+              </PreviewScaler>
               <div className="flex gap-2 mt-2">
                 <div className="flex-1">
                   <label htmlFor="preview-bg" className="sr-only">

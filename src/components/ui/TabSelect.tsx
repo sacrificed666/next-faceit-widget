@@ -16,7 +16,7 @@ export default function TabSelect<T extends string | number>({
           key={String(opt.value)}
           type="button"
           onClick={() => onChange(opt.value)}
-          className={`!m-0 flex-1 !rounded-[10px] !text-[11px] !py-1 !px-1 !border-0 text-center transition-all !w-auto ${
+          className={`!m-0 flex-1 !rounded-[10px] !text-xs !py-1 !px-1 !border-0 text-center transition-all !w-auto ${
             value === opt.value
               ? "!bg-white/[0.08] !text-text font-medium shadow-sm"
               : "!bg-transparent !text-text-dim hover:!text-text-muted"

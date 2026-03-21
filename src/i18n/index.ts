@@ -1,6 +1,6 @@
 /**
  * i18n translation system.
- * Supports 7 languages with fallback to English for missing keys.
+ * Supports 8 languages with fallback to English for missing keys.
  * Uses {{0}}, {{1}} etc. for parameter interpolation.
  */
 
@@ -11,6 +11,7 @@ import ptbrTranslation from "./locales/pt-br.json";
 import spanishTranslation from "./locales/es.json";
 import ukrainianTranslation from "./locales/uk.json";
 import frenchTranslation from "./locales/fr.json";
+import turkishTranslation from "./locales/tr.json";
 
 export interface Language {
   id: string;
@@ -26,6 +27,7 @@ export const languages: Language[] = [
   { id: "fr", name: "Français", translations: frenchTranslation },
   { id: "de", name: "Deutsch", translations: germanTranslation },
   { id: "pl", name: "Polski", translations: polishTranslation },
+  { id: "tr", name: "Türkçe", translations: turkishTranslation },
 ];
 
 /** Translates a key using the given language, with optional parameter substitution. */

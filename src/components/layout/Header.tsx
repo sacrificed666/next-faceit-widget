@@ -15,7 +15,9 @@ export default function Header() {
         aria-label="Main navigation"
       >
         <img src="/faceit/faceit.svg" alt="" className="size-6 rounded-md" aria-hidden="true" />
-        <span className="text-sm font-semibold text-white/80 tracking-tight">FACEIT Widget</span>
+        <span className="text-sm font-semibold text-white/80 tracking-tight">
+          <span className="hidden sm:inline">FACEIT </span>Widget
+        </span>
         <div id="header-actions" className="ml-auto flex items-center gap-2" />
       </nav>
     </header>

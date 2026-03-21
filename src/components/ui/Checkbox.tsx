@@ -68,7 +68,7 @@ export default function Checkbox({
         {text}
         {experimental && (
           <span
-            className="text-primary text-[9px] bg-primary/10 px-1 py-px rounded ml-1 align-middle"
+            className="text-primary text-xs bg-primary/10 px-1 py-px rounded ml-1 align-middle"
             title={tl("generator.experimental.help")}
           >
             {tl("generator.experimental")}

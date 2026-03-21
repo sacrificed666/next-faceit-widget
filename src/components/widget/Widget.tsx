@@ -149,10 +149,10 @@ export default function Widget({
       switch (stat) {
         case StatisticType.KILLS:
           if (!preview && (!kills || !avgMatches)) return null;
-          return `${preview ? 20 : avg(kills)}`;
+          return `${preview ? 17 : avg(kills)}`;
         case StatisticType.DEATHS:
           if (!preview && (!deaths || !avgMatches)) return null;
-          return `${preview ? 10 : avg(deaths)}`;
+          return `${preview ? 14 : avg(deaths)}`;
         case StatisticType.ASSISTS:
           if (!preview && !avgMatches) return null;
           return `${preview ? 5 : avg(assists)}`;
@@ -164,13 +164,13 @@ export default function Widget({
           return `${preview ? 10 : avg(headshots)}`;
         case StatisticType.KD:
           if (!preview && (!kdRatio || !avgMatches)) return null;
-          return `${preview ? "2.00" : avgDec(kdRatio)}`;
+          return `${preview ? "1.20" : avgDec(kdRatio)}`;
         case StatisticType.KRRATIO:
           if (!preview && !avgMatches) return null;
           return `${preview ? "0.80" : avgDec(krRatio)}`;
         case StatisticType.ADR:
           if (!preview && !avgMatches) return null;
-          return `${preview ? 85 : avgDec(adr, 1)}`;
+          return `${preview ? 80 : avgDec(adr, 1)}`;
         case StatisticType.MVPS:
           if (!preview && !avgMatches) return null;
           return `${preview ? 3 : avgDec(mvps, 1)}`;
@@ -185,7 +185,7 @@ export default function Widget({
           return `${preview ? 0.1 : avgDec(pentaKills, 2)}`;
         case StatisticType.DAMAGE:
           if (!preview && !avgMatches) return null;
-          return `${preview ? 2400 : avg(damage)}`;
+          return `${preview ? 1920 : avg(damage)}`;
         case StatisticType.WINRATIO:
           if (!preview && !winsPercent) return null;
           return `${preview ? "50" : winsPercent}%`;

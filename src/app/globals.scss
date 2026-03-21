@@ -52,7 +52,7 @@ body {
 // ===== Field label =====
 .field-label {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -130,7 +130,7 @@ body {
   }
 
   #header-actions select {
-    @apply w-auto text-[11px] rounded-lg;
+    @apply w-auto text-xs rounded-lg;
     padding: 4px 8px;
     margin: 0;
     background: rgba(255, 255, 255, 0.03);

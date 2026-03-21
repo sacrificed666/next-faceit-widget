@@ -10,6 +10,7 @@ const FLAG_MAP: Record<string, string> = {
   es: "es",
   uk: "ua",
   fr: "fr",
+  tr: "tr",
 };
 
 export default function LanguageSelect({

@@ -13,7 +13,7 @@ export function Section({ children, last }: { children: React.ReactNode; last?: 
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-[10px] font-semibold uppercase tracking-[0.08em] text-text-dim select-none">
+    <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-text-dim select-none">
       {children}
     </h3>
   );
@@ -88,7 +88,7 @@ export function RangeField({
         <label htmlFor={id} className="field-label !mb-0">
           {label}
         </label>
-        <span className="text-[10px] text-text-muted tabular-nums">{display}</span>
+        <span className="text-xs text-text-muted tabular-nums">{display}</span>
       </div>
       <input
         id={id}
