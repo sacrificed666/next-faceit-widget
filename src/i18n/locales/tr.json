@@ -46,6 +46,7 @@
   "generator.theme.custom_color_help": "Kırmızı ile işaretlenen öğenin rengi değişecektir.",
   "generator.theme.color_scheme": "Widget teması",
   "generator.theme.style": "Widget stili",
+  "generator.theme.font": "Yazı tipi",
   "generator.theme.show_border": "Kenarlık",
   "generator.theme.background.type": "Arka plan görüntü türü",
   "generator.theme.background.type.none": "Yok",
@@ -88,6 +89,7 @@
   "ranking_state.ONLY_WHEN_CHALLENGER": "Etkin (Yalnızca Challenger olduğunda)",
   "scheme.dark": "Koyu",
   "scheme.faceit": "FACEIT Koyu",
+  "scheme.cs16": "CS 1.6",
   "scheme.custom": "Özel tema",
   "style.normal": "Normal",
   "style.rounded": "Yuvarlatılmış",
@@ -95,6 +97,7 @@
   "style.rounded-compact": "Yuvarlatılmış (kompakt)",
   "style.radar": "Radar",
   "style.classic": "Klasik",
+  "style.cs16": "CS 1.6",
   "style.custom": "Özel CSS",
   "generator.restore_defaults.short": "Sıfırla"
 }

@@ -6,6 +6,7 @@ import { Language, languages, tl } from "@/i18n";
 import { StatisticType } from "@/types";
 import { LanguageContext, SettingsContext } from "@/config/context";
 import { useSettings } from "@/config/manager";
+import { fonts } from "@/config/themes";
 import WidgetStyles from "./WidgetStyles";
 import Statistics from "./Statistics";
 import PlayerStats from "./PlayerStats";
@@ -199,6 +200,8 @@ export default function Widget({
     [preview, playerData],
   );
 
+  const selectedFont = fonts.find((f) => f.id === SETTINGS.settings.font);
+
   return (
     <SettingsContext.Provider value={SETTINGS}>
       <LanguageContext.Provider value={translate}>
@@ -207,10 +210,12 @@ export default function Widget({
           previewBackground={preview ? previewBackground : undefined}
         />
         <div
-          className={`wrapper${compatibilityMode ? " compatibility" : ""}${SETTINGS.get("showBorder") ? " has-border" : ""}`}
+          className={`wrapper${compatibilityMode ? " compatibility" : ""}${SETTINGS.get("showBorder") ? " has-border" : ""}${selectedFont?.id === "arial-pixel" ? " font-pixel" : ""}`}
           style={
             {
               "--faceit-level": `var(--faceit-level-${currentEloDistribution[0]})`,
+              fontFamily: selectedFont?.variable,
+              fontSize: selectedFont?.sizeScale ? `${selectedFont.sizeScale}em` : undefined,
             } as CSSProperties
           }
         >

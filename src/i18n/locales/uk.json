@@ -46,6 +46,7 @@
   "generator.theme.custom_color_help": "Колір елемента, позначеного червоним, зміниться.",
   "generator.theme.color_scheme": "Тема віджета",
   "generator.theme.style": "Стиль віджета",
+  "generator.theme.font": "Шрифт",
   "generator.theme.show_border": "Рамка",
   "generator.theme.background.type": "Тип фонового зображення",
   "generator.theme.background.type.none": "Немає",
@@ -88,6 +89,7 @@
   "ranking_state.ONLY_WHEN_CHALLENGER": "Увімкнено (Лише для Challenger)",
   "scheme.dark": "Темна",
   "scheme.faceit": "FACEIT темна",
+  "scheme.cs16": "CS 1.6",
   "scheme.custom": "Власна тема",
   "style.normal": "Звичайний",
   "style.rounded": "Заокруглений",
@@ -95,6 +97,7 @@
   "style.rounded-compact": "Заокруглений (компактний)",
   "style.radar": "Радар",
   "style.classic": "Класичний",
+  "style.cs16": "CS 1.6",
   "style.custom": "Власний CSS",
   "generator.restore_defaults.short": "Скинути"
 }

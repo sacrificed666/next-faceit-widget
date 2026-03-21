@@ -41,6 +41,7 @@
   "generator.theme.background_color": "Color de fondo",
   "generator.theme.color_scheme": "Tema del widget",
   "generator.theme.style": "Estilo del widget",
+  "generator.theme.font": "Fuente",
   "generator.theme.adjust_opacity": "Opacidad del fondo del widget",
   "generator.generate.button": "Generar",
   "generator.generate.info.0": "Copia este enlace y pégalo en una fuente de navegador en OBS Studio.",
@@ -75,6 +76,7 @@
   "ranking_state.ONLY_WHEN_CHALLENGER": "Habilitado (Solo cuando sea challenger)",
   "scheme.dark": "Oscuro",
   "scheme.faceit": "FACEIT Oscuro",
+  "scheme.cs16": "CS 1.6",
   "scheme.custom": "Tema personalizado",
   "style.normal": "Normal",
   "style.rounded": "Redondeado",
@@ -82,6 +84,7 @@
   "style.rounded-compact": "Redondeado (compacto)",
   "style.radar": "Radar",
   "style.classic": "Clásico",
+  "style.cs16": "CS 1.6",
   "style.custom": "CSS personalizado",
   "generator.restore_defaults.short": "Restaurar"
 }

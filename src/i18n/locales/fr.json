@@ -46,6 +46,7 @@
   "generator.theme.custom_color_help": "La couleur de l'élément marqué en rouge changera.",
   "generator.theme.color_scheme": "Thème du widget",
   "generator.theme.style": "Style du widget",
+  "generator.theme.font": "Police",
   "generator.theme.show_border": "Bordure",
   "generator.theme.background.type": "Type d'image de fond",
   "generator.theme.background.type.none": "Aucun",
@@ -88,6 +89,7 @@
   "ranking_state.ONLY_WHEN_CHALLENGER": "Activé (Uniquement en Challenger)",
   "scheme.dark": "Sombre",
   "scheme.faceit": "FACEIT Sombre",
+  "scheme.cs16": "CS 1.6",
   "scheme.custom": "Thème personnalisé",
   "style.normal": "Normal",
   "style.rounded": "Arrondi",
@@ -95,6 +97,7 @@
   "style.rounded-compact": "Arrondi (compact)",
   "style.radar": "Radar",
   "style.classic": "Classique",
+  "style.cs16": "CS 1.6",
   "style.custom": "CSS personnalisé",
   "generator.restore_defaults.short": "Restaurer"
 }

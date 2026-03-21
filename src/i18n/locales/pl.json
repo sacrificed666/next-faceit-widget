@@ -46,6 +46,7 @@
   "generator.theme.custom_color_help": "Kolor elementu oznaczonego na czerwono ulegnie zmianie.",
   "generator.theme.color_scheme": "Motyw widżetu",
   "generator.theme.style": "Styl widżetu",
+  "generator.theme.font": "Czcionka",
   "generator.theme.show_border": "Ramka",
   "generator.theme.background.type": "Typ zdjęcia w tle",
   "generator.theme.background.type.none": "Brak",
@@ -88,12 +89,14 @@
   "ranking_state.ONLY_WHEN_CHALLENGER": "Włączone (Tylko jeżeli jesteś challengerem)",
   "scheme.dark": "Ciemny",
   "scheme.faceit": "Ciemny FACEIT",
+  "scheme.cs16": "CS 1.6",
   "scheme.custom": "Własny motyw",
   "style.normal": "Normalny",
   "style.rounded": "Zaokrąglony",
   "style.compact": "Kompaktowy",
   "style.rounded-compact": "Zaokrąglony (kompaktowy)",
   "style.classic": "Klasyczny",
+  "style.cs16": "CS 1.6",
   "style.custom": "Własny CSS",
   "generator.restore_defaults.short": "Przywróć"
 }

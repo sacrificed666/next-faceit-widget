@@ -46,6 +46,7 @@
   "generator.theme.custom_color_help": "Die Farbe des rot markierten Elements wird geändert.",
   "generator.theme.color_scheme": "Widget Thema",
   "generator.theme.style": "Widget Stil",
+  "generator.theme.font": "Schriftart",
   "generator.theme.show_border": "Rahmen",
   "generator.theme.adjust_opacity": "Opazität des Widget-Hintergrunds",
   "generator.generate.button": "Erzeugen",
@@ -80,12 +81,14 @@
   "ranking_state.ONLY_WHEN_CHALLENGER": "Aktiviert (Nur im Rang Challenger)",
   "scheme.dark": "Dunkel",
   "scheme.faceit": "Dunkel FACEIT",
+  "scheme.cs16": "CS 1.6",
   "scheme.custom": "Brauch Thema",
   "style.normal": "Normale",
   "style.rounded": "Abgerundet",
   "style.compact": "Kompakt",
   "style.rounded-compact": "Abgerundet (Kompakt)",
   "style.classic": "Klassisch",
+  "style.cs16": "CS 1.6",
   "style.custom": "Brauch CSS",
   "generator.restore_defaults.short": "Zurücksetzen"
 }

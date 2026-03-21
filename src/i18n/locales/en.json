@@ -53,6 +53,7 @@
   "generator.theme.custom_color_help": "The color of the element marked in red will change.",
   "generator.theme.color_scheme": "Widget theme",
   "generator.theme.style": "Widget style",
+  "generator.theme.font": "Font",
   "generator.theme.show_border": "Border",
   "generator.theme.background.type": "Background image type",
   "generator.theme.background.type.none": "None",
@@ -109,6 +110,7 @@
   "scheme.ctp-frappe": "Catppuccin Frappé",
   "scheme.ctp-macchiato": "Catppuccin Macchiato",
   "scheme.ctp-mocha": "Catppuccin Mocha",
+  "scheme.cs16": "CS 1.6",
   "scheme.custom": "Custom theme",
   "style.normal": "Normal",
   "style.rounded": "Rounded",
@@ -116,6 +118,7 @@
   "style.rounded-compact": "Rounded (compact)",
   "style.radar": "Radar",
   "style.classic": "Classic",
+  "style.cs16": "CS 1.6",
   "style.custom": "Custom CSS",
   "generator.restore_defaults.short": "Restore"
 }

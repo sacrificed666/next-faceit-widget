@@ -17,7 +17,7 @@ import LanguageSelect from "@/components/ui/LanguageSelect";
 import { LanguageContext, SettingsContext } from "@/config/context";
 import { useSettings, SettingDefinition, SettingKey } from "@/config/manager";
 import { SETTINGS_DEFINITIONS } from "@/config/definitions";
-import { colorSchemes, styles } from "@/config/themes";
+import { colorSchemes, fonts, styles } from "@/config/themes";
 import { getPlayerProfile } from "@/lib/faceit-client";
 import { UserIcon } from "@/components/icons";
 import { Section, SectionLabel, Field, StatSlot, RangeField } from "./FormPrimitives";
@@ -173,6 +173,8 @@ export default function Generator() {
 
   const SETTINGS = { settings, get: getSetting, set: setSetting };
 
+  const selectedFont = fonts.find((f) => f.id === settings.font);
+
   return (
     <LanguageContext.Provider value={tl}>
       <SettingsContext.Provider value={SETTINGS}>
@@ -308,7 +310,7 @@ export default function Generator() {
                 {/* Theme */}
                 <Section>
                   <SectionLabel>{tl("generator.theme.title")}</SectionLabel>
-                  <div className="grid grid-cols-2 gap-2 mt-2">
+                  <div className="grid grid-cols-3 gap-2 mt-2">
                     <Field label={tl("generator.theme.color_scheme")} htmlFor="color-scheme">
                       <select
                         id="color-scheme"
@@ -338,6 +340,20 @@ export default function Generator() {
                             </option>
                           ),
                         )}
+                      </select>
+                    </Field>
+                    <Field label={tl("generator.theme.font")} htmlFor="font">
+                      <select
+                        id="font"
+                        name="font"
+                        value={getSetting("font") as string}
+                        onChange={(e) => setSetting("font", e.target.value)}
+                      >
+                        {fonts.map((f) => (
+                          <option key={f.id} value={f.id}>
+                            {f.label}
+                          </option>
+                        ))}
                       </select>
                     </Field>
                   </div>
@@ -542,7 +558,8 @@ export default function Generator() {
               <SectionLabel>{tl("generator.preview.title")}</SectionLabel>
               <PreviewScaler className="mt-2">
                 <div
-                  className={`${getSetting("style")}-theme ${getSetting("colorScheme")}-scheme preview ${previewBackground}`}
+                  className={`${getSetting("style")}-theme ${getSetting("colorScheme")}-scheme preview ${previewBackground}${selectedFont?.id === "arial-pixel" ? " font-pixel" : ""}`}
+                  style={{ fontFamily: selectedFont?.variable, fontSize: selectedFont?.sizeScale ? `${selectedFont.sizeScale}em` : undefined }}
                 >
                   {(getSetting("style") !== "custom" ||
                     getSetting("customCSS") !== "https://example.com") && (

@@ -4,7 +4,7 @@
  * URL query parameter mapping, and conditional requirements.
  */
 
-import { colorSchemes, styles } from "./themes";
+import { colorSchemes, fonts, styles } from "./themes";
 import { languages } from "@/i18n";
 import { SettingDefinition } from "./manager";
 
@@ -103,6 +103,12 @@ export const SETTINGS_DEFINITIONS = {
     defaultValue: "rounded",
     options: styles.map((style) => style.id),
     query: ["style"],
+  },
+  font: {
+    type: "string",
+    defaultValue: "montserrat",
+    options: fonts.map((f) => f.id),
+    query: ["font"],
   },
   customBorderColor1: {
     type: "string",

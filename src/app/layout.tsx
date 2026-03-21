@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import { Montserrat, DM_Sans, JetBrains_Mono } from "next/font/google";
 import {
   SITE_NAME,
   SITE_DESCRIPTION,
@@ -10,10 +10,11 @@ import {
 } from "@/constants/site";
 import "./globals.scss";
 
-const montserrat = Montserrat({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-montserrat",
-});
+const montserrat = Montserrat({ subsets: ["latin", "cyrillic"], variable: "--font-montserrat" });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
+
+const fontVariables = [montserrat.variable, dmSans.variable, jetbrainsMono.variable].join(" ");
 
 export const metadata: Metadata = {
   title: {
@@ -53,7 +54,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={montserrat.variable}>
+    <html lang="en" className={fontVariables}>
       <body className="min-h-svh flex flex-col text-text bg-bg relative overflow-x-clip">
         <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
           <div className="absolute -top-[40%] -left-[15%] w-[70vw] h-[70vw] rounded-full bg-[#ff5500]/[0.035] blur-[150px]" />

@@ -2,7 +2,6 @@
 
 import { useContext, useEffect, useState } from "react";
 import { SettingsContext } from "@/config/context";
-
 /**
  * Injects dynamic CSS custom properties for custom color schemes,
  * background images, and opacity overrides.
